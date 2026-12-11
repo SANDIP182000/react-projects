@@ -1,0 +1,14 @@
+#outer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#paragraph{
+    height: 100px;
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid gray;
+}

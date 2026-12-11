@@ -1,0 +1,17 @@
+#outer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#section{
+    width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid gray;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}

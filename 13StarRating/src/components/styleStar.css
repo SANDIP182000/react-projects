@@ -1,0 +1,21 @@
+#outer{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+#star{
+    height: 50px;
+    width: 50px;
+    border: 2px solid white;
+    /* border-radius: 50%; */
+}
+
+.active{
+    background-color: #fce700;
+}
+
+.inactive{
+    background-color: none
+}

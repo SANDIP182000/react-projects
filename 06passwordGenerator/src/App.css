@@ -1,0 +1,37 @@
+#inputDev{
+  margin: 0 auto ;
+  margin-top: 30px;
+  text-align: center;
+  background-color: rgb(184, 215, 242);
+  height: 100px;
+  width: 500px;
+  border-radius: 15px;
+}
+
+#input{
+  margin-top: 10px ;
+  width: 400px;
+  padding: 10px;
+  border: 1 solid rgb(215, 215, 210);
+  border-radius: 5px;
+}
+
+#copy{
+  height: 40px;
+  background-color: rgb(220, 193, 248) ;
+  color: rgb(3, 5, 1);
+  border: 1 solid rgb(235, 231, 239);
+  border-radius: 5px;
+}
+
+#rangeDiv{
+  display: inline-block;
+  margin-right: 15px;
+}
+#numDiv{
+  display: inline-block;
+  margin-right: 15px;
+}
+#charDiv{
+  display: inline-block;
+}
