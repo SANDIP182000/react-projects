@@ -1,8 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit"
-import todoSlice from "../features/todos/todoSlices.js"
+import todoSlice from "../features/todo/todoslice.ts";
+
 
 const store = configureStore({
-    todoStore: todoSlice
+    reducer : {
+        todoStore: todoSlice
+    }
 })
 
 export default store;
