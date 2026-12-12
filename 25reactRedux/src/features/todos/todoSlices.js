@@ -17,6 +17,11 @@ const todoSlice = createSlice({
 
         
         },
+        
+        updateTodo: (state, action) =>{
+
+        },
+
         removeTodo: (state, action) =>{
 
         }
