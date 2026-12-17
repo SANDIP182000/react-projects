@@ -1,16 +1,16 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import { client } from './appwrite.js'
-import './index.css'
-import App from './App.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { AppwriteProvider } from "@appwrite.io/react";
+import App from "./App";
+import "./index.css";
 
-void client
-  .ping()
-  .then(() => console.info('Appwrite connection successful'))
-  .catch((error) => console.error('Appwrite connection failed', error))
-
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
+    <AppwriteProvider
+      endpoint={import.meta.env.VITE_APPWRITE_ENDPOINT}
+      projectId={import.meta.env.VITE_APPWRITE_PROJECT_ID}
+    >
+      <App />
+    </AppwriteProvider>
   </StrictMode>,
-)
+);
