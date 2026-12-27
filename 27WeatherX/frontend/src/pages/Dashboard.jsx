@@ -8,7 +8,7 @@ import useAQI from "../hooks/useAQI.js";
 function Dashboard() {
   let dataFromApi;
   let aqiData;
-  const { lonLat, currnetWeather, saveCurrnetWeather, currnetAQI, saveCurrnetAQI  } = useCallLocation();
+  const { lonLat } = useCallLocation();
   const { locationName, state, country, pin } = lonLat;
 
   // console.log(currnetWeather);

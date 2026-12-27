@@ -74,16 +74,23 @@ const dailyVariables = [
 ];
 
 function useWeather() {
-  const { lonLat } = useCallLocation();
+  const { lonLat, currnetWeather, saveCurrnetWeather } = useCallLocation();
   const { lon, lat } = lonLat;
 
-  
-  const [weather, setWeather] = useState(null);
+  const cacheMatchesLocation = (cachedWeather, longitude, latitude) =>
+    cachedWeather?.cacheLocation &&
+    Number(cachedWeather.cacheLocation.lon) === Number(longitude) &&
+    Number(cachedWeather.cacheLocation.lat) === Number(latitude);
+
+  const [weather, setWeather] = useState(
+    () => cacheMatchesLocation(currnetWeather, lon, lat) ? currnetWeather : null
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     if (!Number.isFinite(Number(lon)) || !Number.isFinite(Number(lat))) return;
+    if (cacheMatchesLocation(currnetWeather, lon, lat)) return;
 
     const controller = new AbortController();
     const params = new URLSearchParams({
@@ -109,7 +116,13 @@ function useWeather() {
         if (!response.ok) {
           throw new Error(`Weather request failed (${response.status})`);
         }
-        setWeather(await response.json());
+        const weatherData = await response.json();
+        const cachedWeather = {
+          ...weatherData,
+          cacheLocation: { lon: Number(lon), lat: Number(lat) },
+        };
+        setWeather(cachedWeather);
+        saveCurrnetWeather(cachedWeather);
       } catch (requestError) {
         if (requestError.name !== "AbortError") {
           setError(requestError);
@@ -121,9 +134,15 @@ function useWeather() {
     
 
     return () => controller.abort();
-  }, [lon, lat]);
+  }, [lon, lat, currnetWeather, saveCurrnetWeather]);
 
-  return { weather, loading, error };
+  const activeWeather = cacheMatchesLocation(currnetWeather, lon, lat)
+    ? currnetWeather
+    : cacheMatchesLocation(weather, lon, lat)
+      ? weather
+      : null;
+
+  return { weather: activeWeather, loading, error };
 }
 
 export default useWeather;

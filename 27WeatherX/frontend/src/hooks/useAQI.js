@@ -4,15 +4,23 @@ import { useEffect, useState } from "react";
 import { useCallLocation } from "../contexts/locationContext"
 
 function useAQI() {
-  const [data, setdata] = useState();
+  const { lonLat, currnetAQI, saveCurrnetAQI } = useCallLocation()
+  const { lon, lat } = lonLat;
+
+  const cacheMatchesLocation = (cachedAQI, longitude, latitude) =>
+    cachedAQI?.cacheLocation &&
+    Number(cachedAQI.cacheLocation.lon) === Number(longitude) &&
+    Number(cachedAQI.cacheLocation.lat) === Number(latitude);
+
+  const [data, setdata] = useState(
+    () => cacheMatchesLocation(currnetAQI, lon, lat) ? currnetAQI : undefined
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const { lonLat } = useCallLocation()
-  const { lon, lat } = lonLat;
-
   useEffect(() => {
     if (!Number.isFinite(Number(lon)) || !Number.isFinite(Number(lat))) return;
+    if (cacheMatchesLocation(currnetAQI, lon, lat)) return;
     const controller = new AbortController();
 
 
@@ -26,7 +34,13 @@ function useAQI() {
           throw new Error(`Weather request failed (${response.status})`);
         }
 
-        setdata( await response.json())
+        const aqiData = await response.json();
+        const cachedAQI = {
+          ...aqiData,
+          cacheLocation: { lon: Number(lon), lat: Number(lat) },
+        };
+        setdata(cachedAQI);
+        saveCurrnetAQI(cachedAQI);
 
       }
       catch (requestError) {
@@ -39,9 +53,15 @@ function useAQI() {
     })()
 
     return () => controller.abort();
-  }, [lon, lat]);
+  }, [lon, lat, currnetAQI, saveCurrnetAQI]);
 
-  return { data, loading, error };
+  const activeData = cacheMatchesLocation(currnetAQI, lon, lat)
+    ? currnetAQI
+    : cacheMatchesLocation(data, lon, lat)
+      ? data
+      : undefined;
+
+  return { data: activeData, loading, error };
 } 
 
 export default useAQI;
