@@ -32,7 +32,7 @@ function useGeolocation(location) {
           limit: "5",
         });
 
-        const response = await fetch(`/nominatim/search?${params}`, {
+        const response = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
           signal: controller.signal,
         });
 

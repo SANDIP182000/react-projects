@@ -13,14 +13,14 @@ export default defineConfig({
     tailwindcss(),
 
   ],
-  server: {
-    proxy: {
-      "/nominatim": {
-        target: "https://nominatim.openstreetmap.org",
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/nominatim/, ""),
-      },
-    },
+  // server: {
+  //   proxy: {
+  //     "/nominatim": {
+  //       target: "https://nominatim.openstreetmap.org",
+  //       changeOrigin: true,
+  //       rewrite: (path) => path.replace(/^\/nominatim/, ""),
+  //     },
+  //   },
     // proxy: {
     //   "/nominatim": {
     //     target: "https://api.open-meteo.com/v1/",
@@ -35,5 +35,5 @@ export default defineConfig({
     //     rewrite: (path) => path.replace(/^\/air-quality-api.open-meteo.com/, ""),
     //   },
 
-  },
+  // },
 })
