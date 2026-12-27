@@ -8,7 +8,7 @@ function SearchInput() {
   const searchRef = useRef(null);
 
   const navigate = useNavigate();
-  const { location, setLonLat, setLocation, savePreLocation } = useCallLocation();
+  const { location, setLonLat, savePreLocation } = useCallLocation();
 
   const locationArr = useGeolocation(input);
   const results = Array.isArray(locationArr) ? locationArr : [];
@@ -31,13 +31,6 @@ function SearchInput() {
      location.some((item) =>
        (location1.lon == item.lon && location1.lat == item.lat)
     );
-
-    if (location.length >= 5) {
-      setLocation(pre=> {
-        pre.shift();
-        return pre
-      })
-    }
 
     if (!isExist) {
       savePreLocation(
@@ -187,7 +180,7 @@ function SearchInput() {
             </div>
 
             <div className="space-y-3">
-              {results.map((item, index) => (
+              {results.map((item) => (
                 <button
                   key={`${item.lat}-${item.lon}`}
                   onClick={() => selectLocation(item)}

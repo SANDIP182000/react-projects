@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { locationContext } from "./contexts/locationContext.js"
 import Layout from "./utils/Layout.jsx";
@@ -6,6 +6,23 @@ import Dashboard from "./pages/Dashboard.jsx"
 import Setting from "./pages/Setting.jsx"
 import Search from "./pages/Search.jsx"
 import ErrorPage from "./pages/ErrorPage.jsx";
+
+const defaultLocation = {
+  lon: 88.2496668,
+  lat: 23.5382741,
+  locationName: "Patuli",
+  state: "West bengal",
+  country: "India",
+  pin: 713512
+};
+
+const getStoredLocation = (key) => {
+  try {
+    return JSON.parse(localStorage.getItem(key));
+  } catch {
+    return null;
+  }
+};
 
 const router = createBrowserRouter([
   {
@@ -33,67 +50,44 @@ const router = createBrowserRouter([
 
 function App() {
   const [lonLat, setlonLat] = useState(
-    {
-      lon: 88.2496668,
-      lat: 23.5382741,
-      locationName: "patuli",
-      state: "west bengal",
-      country: "india",
-      pin: 713512 
-    }
+    () => getStoredLocation("currentLocation") || defaultLocation
   );
-  const [location, setLocation] = useState([
-    {
-      lon: 88.2496668,
-      lat: 23.5382741,
-      locationName: "patuli",
-      state: "west bengal",
-      country: "india",
-      pin: 713512 
-    }
-  ]);
+  const [location, setLocation] = useState(
+    () => getStoredLocation("savedLocation") || [defaultLocation]
+  );
   const [currnetWeather, setCurrnetWeather] = useState({});
   const [currnetAQI, setCurrnetAQI] = useState({});
 
-useEffect(() => {
-  const data = JSON.parse(localStorage.getItem("savedLocation"));
-
-  setLocation(data || []);
-}, []);
-
   const setLonLat = (lon, lat, name, state, country, pin) => {
-    const [ locationName ] = name.split(" ")
+    const [locationName] = String(name).split(" ");
+    const nextLocation = {
+      lon: Number(lon),
+      lat: Number(lat),
+      locationName: locationName.charAt(0).toUpperCase() + locationName.slice(1),
+      state: String(state).charAt(0).toUpperCase() + String(state).slice(1),
+      country: String(country).charAt(0).toUpperCase() + String(country).slice(1),
+      pin: Number(pin)
+    };
 
-    setlonLat(
-      {
-       lon: Number(lon),
-       lat: Number(lat),
-       locationName: String(locationName).charAt(0).toUpperCase() + String(locationName).slice(1),
-       state: String(state).charAt(0).toUpperCase() + String(state).slice(1),
-       country: String(country).charAt(0).toUpperCase() + String(country).slice(1),
-       pin: Number(pin)
-     }
-    );
+    setlonLat(nextLocation);
+    localStorage.setItem("currentLocation", JSON.stringify(nextLocation));
   }
 
 
   const savePreLocation = (lon, lat, name, state, country, pin) => {
-    const [ locationName ] = name.split(" ")
+    const [locationName] = String(name).split(" ");
+    const newLocation = {
+      lon: Number(lon),
+      lat: Number(lat),
+      locationName: locationName.charAt(0).toUpperCase() + locationName.slice(1),
+      state: String(state).charAt(0).toUpperCase() + String(state).slice(1),
+      country: String(country).charAt(0).toUpperCase() + String(country).slice(1),
+      pin: Number(pin)
+    };
+    const nextLocations = [...location, newLocation].slice(-5);
 
-    console.log(location);
-    localStorage.setItem("savedLocation", JSON.stringify(location));
-
-    
-    setLocation((pre)=>([...pre,
-      {
-       lon: Number(lon),
-       lat: Number(lat),
-       locationName: String(locationName).charAt(0).toUpperCase() + String(locationName).slice(1),
-       state: String(state).charAt(0).toUpperCase() + String(state).slice(1),
-       country: String(country).charAt(0).toUpperCase() + String(country).slice(1),
-       pin: Number(pin)
-     }
-    ]));
+    setLocation(nextLocations);
+    localStorage.setItem("savedLocation", JSON.stringify(nextLocations));
   }
 
   const saveCurrnetWeather = (obj)=>{
