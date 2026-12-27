@@ -55,12 +55,11 @@ function App() {
   const [currnetWeather, setCurrnetWeather] = useState({});
   const [currnetAQI, setCurrnetAQI] = useState({});
 
-  useEffect(() => {
-    const data = JSON.parse(localStorage.getItem("savedLocation"));
+useEffect(() => {
+  const data = JSON.parse(localStorage.getItem("savedLocation"));
 
-    setLocation(data)
-    
-  }, []);
+  setLocation(data || []);
+}, []);
 
   const setLonLat = (lon, lat, name, state, country, pin) => {
     const [ locationName ] = name.split(" ")
