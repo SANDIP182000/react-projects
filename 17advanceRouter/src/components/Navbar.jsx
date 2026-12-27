@@ -3,7 +3,7 @@ import { NavLink } from "react-router-dom";
 const linkStyle = ({ isActive }) => ({
   marginRight: 14,
   fontWeight: isActive ? "bold" : "normal",
-  color: isActive ? "tomato" : "black",
+  color: isActive ? "tomato" : "yellow",
 });
 
 export default function Navbar() {
@@ -13,19 +13,7 @@ export default function Navbar() {
       <NavLink to="/about" style={linkStyle}>About</NavLink>
       <NavLink to="/contact" style={linkStyle}>Contact</NavLink>
       <NavLink to="/dashboard" style={linkStyle}>Dashboard</NavLink>
-      {/*
-        target="_blank" দিলে new tab এ খোলে।
-        rel="noopener noreferrer" security এর জন্য — নতুন tab
-        থেকে পুরনো tab কে access করা আটকায়।
-      */}
-      <NavLink
-        to="/home/resources"
-        style={linkStyle}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Resources ↗
-      </NavLink>
+
     </nav>
   );
 }

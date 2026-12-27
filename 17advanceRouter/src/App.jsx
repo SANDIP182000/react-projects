@@ -37,7 +37,8 @@ const router = createBrowserRouter([
         path: "home",
         element: <Home />,
         children: [
-          { index: true, element: <p>Home er default content. Product ba Tutorial select koro.</p> },
+          { index: true, element: 
+          <p>Home er default content. Product ba Tutorial select koro.</p> },
           { path: "product/:productId?", element: <Product /> },
           {
             path: "tutorial",
@@ -62,7 +63,7 @@ const router = createBrowserRouter([
         path: "about",
         element: <About />,
         children: [
-          { index: true, element: <p>About er overview.</p> },
+          {  element: <p>About er overview.</p> },
           { path: "review", element: <Review /> },
           { path: "rating", element: <Rating /> },
         ],

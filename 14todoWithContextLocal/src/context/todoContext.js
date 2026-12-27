@@ -3,9 +3,8 @@ import { createContext, useContext } from 'react';
 const todoContext = createContext({
     todos: [
         {
-            id: 1,
-            todoMsg: "new to do",
-            complete: false
+            lon: 1,
+            lat: 1
         }
     ],
     addTodo: (todo)=>{},
@@ -15,7 +14,7 @@ const todoContext = createContext({
 })
 
 
-const useTodo = ()=>{
+const useCallLocation = ()=>{
     return useContext(todoContext)
 }
 
